@@ -1,0 +1,68 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "person-of-interest"
+version = "0.1.0"
+description = "A Streamlit app for finding faces that match text descriptions using CLIP"
+readme = "README.md"
+requires-python = ">=3.8"
+license = {text = "MIT"}
+authors = [
+    {name = "Your Name", email = "your.email@example.com"}
+]
+keywords = ["computer-vision", "face-detection", "clip", "streamlit", "machine-learning"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Multimedia :: Graphics",
+]
+
+dependencies = [
+    "streamlit>=1.25.0",
+    "numpy>=1.26.0",
+    "Pillow>=10.0.0",
+    "torch>=2.2.0",
+    "torchvision>=0.15.1",
+    "torchaudio>=2.2.0",
+    "opencv-python>=4.8.1.78",
+    "clip-by-openai @ git+https://github.com/openai/CLIP.git",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "black>=23.0.0",
+    "flake8>=6.0.0",
+    "mypy>=1.0.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/yourusername/person-of-interest"
+Repository = "https://github.com/yourusername/person-of-interest"
+Issues = "https://github.com/yourusername/person-of-interest/issues"
+
+[project.scripts]
+poi = "app:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["utils*"]
+
+[tool.black]
+line-length = 88
+target-version = ['py38']
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
